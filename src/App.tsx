@@ -24,6 +24,8 @@ export function App() {
   });
   const [newFlagName, setNewFlagName] = useState("");
   const [copied, setCopied] = useState(false);
+  const [importError, setImportError] = useState("");
+  const [importError, setImportError] = useState("");
 
   const config = useMemo(() => {
     const flagsRecord: Record<string, boolean> = {};
@@ -71,6 +73,106 @@ export function App() {
     await navigator.clipboard.writeText(configJson);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  }
+
+
+  async function importConfig(file: File) {
+    try {
+      const text = await file.text();
+      const data: unknown = JSON.parse(text);
+
+      if (typeof data !== "object" || data === null) {
+        throw new Error("invalid");
+      }
+
+      const record = data as Record<string, unknown>;
+      if (record["version"] !== 1) {
+        throw new Error("invalid");
+      }
+
+      const readBooleanRecord = (input: unknown): Record<string, boolean> => {
+        const result: Record<string, boolean> = {};
+        if (typeof input === "object" && input !== null) {
+          for (const [key, value] of Object.entries(input)) {
+            if (typeof value === "boolean") result[key] = value;
+          }
+        }
+        return result;
+      };
+
+      const readStringRecord = (input: unknown): Record<string, string> => {
+        const result: Record<string, string> = {};
+        if (typeof input === "object" && input !== null) {
+          for (const [key, value] of Object.entries(input)) {
+            if (typeof value === "string") result[key] = value;
+          }
+        }
+        return result;
+      };
+
+      const importedFlags = readBooleanRecord(record["flags"]);
+      setFlags(
+        Object.entries(importedFlags).map(([name, enabled]) => ({
+          name,
+          enabled,
+        })),
+      );
+      setCopy(readStringRecord(record["copy"]));
+      setErrors(readStringRecord(record["errors"]));
+      setImportError("");
+    } catch {
+      setImportError("Ese archivo no es un config.json válido de WiringKit.");
+    }
+  }
+
+
+  async function importConfig(file: File) {
+    try {
+      const text = await file.text();
+      const data: unknown = JSON.parse(text);
+
+      if (typeof data !== "object" || data === null) {
+        throw new Error("invalid");
+      }
+
+      const record = data as Record<string, unknown>;
+      if (record["version"] !== 1) {
+        throw new Error("invalid");
+      }
+
+      const readBooleanRecord = (input: unknown): Record<string, boolean> => {
+        const result: Record<string, boolean> = {};
+        if (typeof input === "object" && input !== null) {
+          for (const [key, value] of Object.entries(input)) {
+            if (typeof value === "boolean") result[key] = value;
+          }
+        }
+        return result;
+      };
+
+      const readStringRecord = (input: unknown): Record<string, string> => {
+        const result: Record<string, string> = {};
+        if (typeof input === "object" && input !== null) {
+          for (const [key, value] of Object.entries(input)) {
+            if (typeof value === "string") result[key] = value;
+          }
+        }
+        return result;
+      };
+
+      const importedFlags = readBooleanRecord(record["flags"]);
+      setFlags(
+        Object.entries(importedFlags).map(([name, enabled]) => ({
+          name,
+          enabled,
+        })),
+      );
+      setCopy(readStringRecord(record["copy"]));
+      setErrors(readStringRecord(record["errors"]));
+      setImportError("");
+    } catch {
+      setImportError("Ese archivo no es un config.json válido de WiringKit.");
+    }
   }
 
   return (
@@ -190,7 +292,34 @@ export function App() {
               >
                 {copied ? "Copiado" : "Copiar JSON"}
               </button>
+              <label className="secondary-button">
+                Importar
+                <input
+                  type="file"
+                  accept="application/json,.json"
+                  style={{ display: "none" }}
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    if (file) void importConfig(file);
+                    event.target.value = "";
+                  }}
+                />
+              </label>
+              <label className="secondary-button">
+                Importar
+                <input
+                  type="file"
+                  accept="application/json,.json"
+                  style={{ display: "none" }}
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    if (file) void importConfig(file);
+                    event.target.value = "";
+                  }}
+                />
+              </label>
             </div>
+            {importError !== "" && <p className="empty">{importError}</p>}
           </section>
         </div>
 
