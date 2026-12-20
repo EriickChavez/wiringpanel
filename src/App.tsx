@@ -1,4 +1,8 @@
 import { useMemo, useState } from "react";
+import { CopyEditor } from "./components/CopyEditor";
+import type { CopyConfig } from "./components/CopyEditor";
+import { ErrorTranslatorEditor } from "./components/ErrorTranslatorEditor";
+import type { ErrorConfig } from "./components/ErrorTranslatorEditor";
 
 type FlagEntry = {
   readonly name: string;
@@ -10,6 +14,14 @@ export function App() {
     { name: "newCheckout", enabled: false },
     { name: "betaTournaments", enabled: true },
   ]);
+  const [copy, setCopy] = useState<CopyConfig>({
+    "home.title": "Bienvenido",
+    "home.subtitle": "Esto se edita desde WiringPanel",
+  });
+  const [errors, setErrors] = useState<ErrorConfig>({
+    "auth/invalid-credentials": "Correo o contraseña incorrectos",
+    "network/timeout": "La conexión tardó demasiado, intenta de nuevo",
+  });
   const [newFlagName, setNewFlagName] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -18,8 +30,8 @@ export function App() {
     for (const flag of flags) {
       flagsRecord[flag.name] = flag.enabled;
     }
-    return { version: 1, flags: flagsRecord };
-  }, [flags]);
+    return { version: 1, flags: flagsRecord, copy, errors };
+  }, [flags, copy, errors]);
 
   const configJson = JSON.stringify(config, null, 2);
   const enabledCount = flags.filter((flag) => flag.enabled).length;
@@ -181,6 +193,15 @@ export function App() {
             </div>
           </section>
         </div>
+
+        <section className="card">
+          <CopyEditor value={copy} onChange={setCopy} />
+        </section>
+
+        <section className="card">
+          <ErrorTranslatorEditor value={errors} onChange={setErrors} />
+        </section>
+
       </main>
     </div>
   );
