@@ -177,14 +177,14 @@ export function ErrorTranslatorEditor({ value, onChange }: ErrorTranslatorEditor
     return keys.filter(
       (key) =>
         key.toLowerCase().includes(query) ||
-        value[key].toLowerCase().includes(query),
+        (value[key] ?? "").toLowerCase().includes(query),
     );
   }, [keys, search, value]);
 
   const renameKey = (previousKey: string, nextKey: string) => {
     const nextValue: ErrorConfig = {};
     for (const key of keys) {
-      nextValue[key === previousKey ? nextKey : key] = value[key];
+      nextValue[key === previousKey ? nextKey : key] = value[key] ?? "";
     }
     onChange(nextValue);
   };
@@ -231,7 +231,7 @@ export function ErrorTranslatorEditor({ value, onChange }: ErrorTranslatorEditor
             <ErrorRow
               key={key}
               errorKey={key}
-              text={value[key]}
+              text={value[key] ?? ""}
               existingKeys={keys}
               onRename={renameKey}
               onMessageChange={(errorKey, text) =>
