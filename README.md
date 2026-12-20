@@ -2,9 +2,10 @@
 
 The control panel for WiringKit.
 
-WiringPanel is a separate web app that edits the remote `config.json`
-your app reads with WiringKit. It is never installed in the end-user
-app.
+WiringPanel is not a hosted service. It is a React component you embed
+in your own admin panel to edit the remote `config.json` your app reads
+with WiringKit. It is never installed in the end-user app, and nothing
+is deployed by WiringKit.
 
 ## What you can edit
 
@@ -15,6 +16,31 @@ app.
 | **Error Translator** | User-facing error messages, by rule id or error code |
 
 Umbrella settings are parked for now and do not appear in the panel.
+
+## Embed it in your admin
+
+    import { WiringPanel } from "./wiringpanel";
+    import type { WiringConfig } from "./wiringpanel";
+
+    export function AdminConfigPage({ config }: { config: WiringConfig }) {
+      return (
+        <WiringPanel
+          initialConfig={config}
+          onSave={async (next) => {
+            await fetch("/api/admin/wiring-config", {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(next),
+            });
+          }}
+        />
+      );
+    }
+
+Your admin owns auth and storage: `onSave` receives the full config and
+you persist it wherever your app can read it as `config.json`. Use
+`onChange` instead if you want every edit live. Without `onSave`, the
+panel still lets you copy, download and import the JSON file.
 
 ## How it works
 
