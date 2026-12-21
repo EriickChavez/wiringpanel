@@ -169,12 +169,31 @@ function CopyRow({
 }
 
 export function CopyEditor({ value, onChange }: CopyEditorProps) {
+  const [locale, setLocale] = useState('en');
+  const [newLocale, setNewLocale] = useState('');
   const [search, setSearch] = useState('');
   const [newKey, setNewKey] = useState('');
   const [newText, setNewText] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
 
-  const keys = useMemo(() => Object.keys(value).sort(), [value]);
+  const allKeys = useMemo(() => Object.keys(value).sort(), [value]);
+  const locales = useMemo(() => {
+    const found = new Set<string>(['en', locale]);
+    for (const key of allKeys) {
+      const dot = key.indexOf('.');
+      if (dot > 0) found.add(key.slice(0, dot));
+    }
+    return [...found].sort();
+  }, [allKeys, locale]);
+  // Claves del idioma activo, sin prefijo: home.title
+  const keys = useMemo(
+    () =>
+      allKeys
+        .filter((key) => key.startsWith(locale + '.'))
+        .map((key) => key.slice(locale.length + 1)),
+    [allKeys, locale],
+  );
+  const fullKey = (key: string) => locale + '.' + key;
 
   const visibleKeys = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -183,21 +202,22 @@ export function CopyEditor({ value, onChange }: CopyEditorProps) {
     return keys.filter(
       (key) =>
         key.toLowerCase().includes(query) ||
-        (value[key] ?? "").toLowerCase().includes(query),
+        (value[fullKey(key)] ?? "").toLowerCase().includes(query),
     );
-  }, [keys, search, value]);
+  }, [keys, search, value, locale]);
 
   const renameKey = (previousKey: string, nextKey: string) => {
     const nextValue: CopyConfig = {};
-    for (const key of keys) {
-      nextValue[key === previousKey ? nextKey : key] = value[key] ?? "";
+    for (const key of allKeys) {
+      nextValue[key === fullKey(previousKey) ? fullKey(nextKey) : key] =
+        value[key] ?? "";
     }
     onChange(nextValue);
   };
 
   const deleteKey = (key: string) => {
     const nextValue = { ...value };
-    delete nextValue[key];
+    delete nextValue[fullKey(key)];
     onChange(nextValue);
   };
 
@@ -213,7 +233,7 @@ export function CopyEditor({ value, onChange }: CopyEditorProps) {
     }
 
     setFormError(null);
-    onChange({ ...value, [key]: newText });
+    onChange({ ...value, [fullKey(key)]: newText });
     setNewKey('');
     setNewText('');
     setSearch('');
@@ -223,6 +243,37 @@ export function CopyEditor({ value, onChange }: CopyEditorProps) {
     <section style={styles.section}>
       <div style={styles.header}>
         <h2 style={styles.title}>Copy ({keys.length})</h2>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          {locales.map((candidate) => (
+            <button
+              key={candidate}
+              type="button"
+              onClick={() => setLocale(candidate)}
+              style={{
+                ...styles.button,
+                background: candidate === locale ? '#0f172a' : '#fff',
+                color: candidate === locale ? '#fff' : '#0f172a',
+              }}
+            >
+              {candidate}
+            </button>
+          ))}
+          <input
+            style={{ ...styles.input, width: 90 }}
+            value={newLocale}
+            onChange={(event) => setNewLocale(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key !== 'Enter') return;
+              event.preventDefault();
+              const next = newLocale.trim();
+              if (next.length > 0 && !/\s/.test(next)) {
+                setLocale(next);
+                setNewLocale('');
+              }
+            }}
+            placeholder="+ idioma"
+          />
+        </div>
         <input
           style={styles.search}
           value={search}
@@ -237,11 +288,11 @@ export function CopyEditor({ value, onChange }: CopyEditorProps) {
             <CopyRow
               key={key}
               copyKey={key}
-              text={value[key] ?? ""}
+              text={value[fullKey(key)] ?? ""}
               existingKeys={keys}
               onRename={renameKey}
               onTextChange={(copyKey, text) =>
-                onChange({ ...value, [copyKey]: text })
+                onChange({ ...value, [fullKey(copyKey)]: text })
               }
               onDelete={deleteKey}
             />
