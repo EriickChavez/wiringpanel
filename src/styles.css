@@ -5,10 +5,11 @@
 
 .wiring-panel {
   width: 100%;
-  max-width: 960px;
+  max-width: 1180px;
   margin: 0 auto;
   font-family: inherit;
   color: #0f172a;
+  font-size: 14px;
 }
 
 .wiring-panel button,
@@ -16,112 +17,362 @@
   font: inherit;
 }
 
-.wiring-panel .content {
+.wiring-panel code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- shell ---------- */
+.wiring-panel .wp-shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.wiring-panel .wp-side {
+  position: sticky;
+  top: 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: 100%;
-  min-width: 0;
-}
-
-.wiring-panel .hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.wiring-panel .hero h1 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.wiring-panel .hero p {
-  margin: 4px 0 0;
-  font-size: 14px;
-  color: #64748b;
-}
-
-.wiring-panel .badge {
-  padding: 4px 10px;
-  border: 1px solid #e2e8f0;
-  border-radius: 999px;
-  background: #fff;
-  font-size: 12px;
-  color: #475569;
-  white-space: nowrap;
-}
-
-.wiring-panel .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-  gap: 16px;
-  min-width: 0;
-}
-
-.wiring-panel .card {
-  min-width: 0;
-  padding: 20px;
+  padding: 16px;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
   background: #fff;
 }
 
-.wiring-panel .card h2 {
-  margin: 0 0 16px;
+.wiring-panel .wp-side-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wiring-panel .wp-side-title strong {
   font-size: 15px;
   font-weight: 600;
 }
 
-.wiring-panel .flag-list {
-  display: flex;
-  flex-direction: column;
+.wiring-panel .wp-side-title span {
+  font-size: 12px;
+  color: #94a3b8;
 }
 
-.wiring-panel .flag {
+.wiring-panel .wp-search-btn {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid #f1f5f9;
+  padding: 7px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #94a3b8;
+  cursor: pointer;
+  text-align: left;
 }
 
-.wiring-panel .flag:last-child {
-  border-bottom: 0;
+.wiring-panel .wp-search-btn kbd {
+  padding: 1px 5px;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  background: #fff;
+  font-size: 11px;
+  color: #64748b;
 }
 
-.wiring-panel .flag-info {
+.wiring-panel .wp-nav,
+.wiring-panel .wp-group {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-width: 0;
 }
 
-.wiring-panel .flag-info strong {
-  font-size: 14px;
-  font-weight: 500;
-  overflow-wrap: anywhere;
+.wiring-panel .wp-nav button,
+.wiring-panel .wp-group button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #334155;
+  cursor: pointer;
+  text-align: left;
+}
+
+.wiring-panel .wp-nav button:hover,
+.wiring-panel .wp-group button:hover {
+  background: #f1f5f9;
+}
+
+.wiring-panel .wp-nav button.active,
+.wiring-panel .wp-group button.active {
+  background: #0f172a;
+  color: #fff;
+}
+
+.wiring-panel .wp-nav button span,
+.wiring-panel .wp-group button span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.wiring-panel .wp-nav button.active span,
+.wiring-panel .wp-group button.active span {
+  color: #cbd5e1;
+}
+
+.wiring-panel .wp-group-label {
+  padding: 0 10px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.wiring-panel .wp-locale {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.wiring-panel .wp-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.wiring-panel .wp-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #16a34a;
+  transition: width 0.2s ease;
+}
+
+.wiring-panel .wp-add-locale {
+  padding: 4px 10px 0;
+}
+
+.wiring-panel .wp-add-locale input {
+  width: 100%;
+  padding: 6px 9px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 9px;
+  outline: none;
+  font-size: 13px;
+}
+
+/* ---------- main ---------- */
+.wiring-panel .wp-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.wiring-panel .wp-toolbar {
+  position: sticky;
+  top: 16px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.wiring-panel .wp-search {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  outline: none;
+}
+
+.wiring-panel .wp-search:focus {
+  border-color: #94a3b8;
+}
+
+.wiring-panel .wp-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.wiring-panel .wp-inline-form input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+}
+
+.wiring-panel .wp-inline-form span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* ---------- tabla ---------- */
+.wiring-panel .wp-table-wrap {
+  overflow-x: auto;
+}
+
+.wiring-panel .wp-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.wiring-panel .wp-table th {
+  padding: 6px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.wiring-panel .wp-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.wiring-panel .wp-table tr:hover td {
+  background: #f8fafc;
+}
+
+.wiring-panel .wp-key-col {
+  width: 26%;
+}
+
+.wiring-panel .wp-key {
+  padding-left: 10px !important;
+}
+
+.wiring-panel .wp-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #f59e0b;
+  vertical-align: middle;
+}
+
+.wiring-panel .wp-missing {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #dc2626;
+}
+
+.wiring-panel .wp-cell input {
+  width: 100%;
+  min-width: 140px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  outline: none;
+  background: transparent;
+  color: inherit;
+}
+
+.wiring-panel .wp-cell input:hover {
+  border-color: #e2e8f0;
+  background: #fff;
+}
+
+.wiring-panel .wp-cell input:focus {
+  border-color: #94a3b8;
+  background: #fff;
+}
+
+.wiring-panel .wp-cell.missing input {
+  background: #fef2f2;
+}
+
+.wiring-panel .wp-cell.missing input::placeholder {
+  color: #fca5a5;
+}
+
+/* ---------- flags ---------- */
+.wiring-panel .wp-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.wiring-panel .wp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  border-radius: 10px;
+}
+
+.wiring-panel .wp-row:hover {
+  background: #f8fafc;
+}
+
+.wiring-panel .wp-row-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
 }
 
 .wiring-panel .status {
   font-size: 12px;
   color: #94a3b8;
+  white-space: nowrap;
 }
 
 .wiring-panel .status.on {
   color: #16a34a;
 }
 
-.wiring-panel .flag-actions {
+.wiring-panel .wp-row-detail {
+  grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  margin-left: auto;
+  padding: 4px 0 6px 17px;
+  font-size: 12px;
+  color: #94a3b8;
 }
 
 .wiring-panel .switch {
@@ -156,26 +407,7 @@
   transform: translateX(18px);
 }
 
-.wiring-panel .add-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.wiring-panel .add-form input {
-  flex: 1 1 180px;
-  min-width: 0;
-  padding: 8px 12px;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  outline: none;
-}
-
-.wiring-panel .add-form input:focus {
-  border-color: #94a3b8;
-}
-
+/* ---------- botones ---------- */
 .wiring-panel .primary-button,
 .wiring-panel .secondary-button,
 .wiring-panel .ghost-button {
@@ -201,8 +433,9 @@
 .wiring-panel .ghost-button {
   border: 0;
   background: transparent;
-  color: #94a3b8;
-  padding: 8px;
+  color: #cbd5e1;
+  padding: 6px 8px;
+  font-size: 13px;
 }
 
 .wiring-panel .ghost-button:hover {
@@ -211,34 +444,16 @@
 
 .wiring-panel .empty {
   margin: 0;
-  padding: 16px;
-  border: 1px dashed #e2e8f0;
-  border-radius: 12px;
+  padding: 20px 16px;
   text-align: center;
   font-size: 14px;
   color: #94a3b8;
 }
 
-.wiring-panel .code-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 12px;
-}
-
-.wiring-panel .code-header h2 {
-  margin-bottom: 4px;
-}
-
-.wiring-panel .code-header span {
-  font-size: 12px;
-  color: #94a3b8;
-}
-
-.wiring-panel .code-card pre {
-  max-height: 320px;
-  margin: 12px 0;
+/* ---------- json / diff ---------- */
+.wiring-panel .wp-json pre {
+  max-height: 520px;
+  margin: 12px 0 0;
   padding: 16px;
   overflow: auto;
   white-space: pre-wrap;
@@ -256,14 +471,482 @@
   gap: 8px;
 }
 
-@media (max-width: 560px) {
-  .wiring-panel .card {
-    padding: 16px;
-    border-radius: 12px;
+.wiring-panel .wp-diff {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  background: #fffbeb;
+  font-size: 13px;
+}
+
+.wiring-panel .wp-diff-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.wiring-panel .wp-before {
+  color: #b91c1c;
+  text-decoration: line-through;
+  overflow-wrap: anywhere;
+}
+
+.wiring-panel .wp-after {
+  color: #15803d;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- savebar ---------- */
+.wiring-panel .wp-savebar {
+  position: sticky;
+  bottom: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 16px auto 0;
+  padding: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+
+.wiring-panel .wp-savebar-count {
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.wiring-panel .wp-savebar-count:hover {
+  color: #0f172a;
+  text-decoration: underline;
+}
+
+/* ---------- Cmd+K ---------- */
+.wiring-panel .wp-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12vh 16px 16px;
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.wiring-panel .wp-palette {
+  width: 100%;
+  max-width: 520px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.3);
+}
+
+.wiring-panel .wp-palette input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid #f1f5f9;
+  outline: none;
+  font-size: 15px;
+}
+
+.wiring-panel .wp-palette button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.wiring-panel .wp-palette button:hover {
+  background: #f1f5f9;
+}
+
+.wiring-panel .wp-palette button span {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+@media (max-width: 760px) {
+  .wiring-panel .wp-shell {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .wiring-panel .code-actions > * {
-    flex: 1 1 auto;
-    text-align: center;
+  .wiring-panel .wp-side {
+    position: static;
   }
+
+  .wiring-panel .wp-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .wiring-panel .wp-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+/* ---------- mejoras v2 ---------- */
+.wiring-panel .wp-chips {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.wiring-panel .wp-chips button {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.wiring-panel .wp-chips button.active {
+  background: #fff;
+  color: #0f172a;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.wiring-panel .wp-warn {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #d97706;
+}
+
+.wiring-panel .wp-table thead th {
+  position: sticky;
+  top: 72px;
+  z-index: 1;
+  background: #fff;
+}
+
+.wiring-panel .wp-nav button.active,
+.wiring-panel .wp-group button.active {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 #0f172a;
+}
+
+.wiring-panel .wp-nav button.active span,
+.wiring-panel .wp-group button.active span {
+  color: #94a3b8;
+}
+
+.wiring-panel .wp-palette button.selected {
+  background: #f1f5f9;
+}
+
+@media (min-width: 900px) {
+  .wiring-panel .wp-rows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+  }
+}
+
+/* ---------- fix header tabla ---------- */
+.wiring-panel .wp-toolbar {
+  position: static;
+}
+
+.wiring-panel .wp-table-wrap {
+  max-height: calc(100vh - 280px);
+  overflow: auto;
+}
+
+.wiring-panel .wp-table thead th {
+  top: 0;
+}
+
+/* ---------- ajustes finales sobre sidebar ---------- */
+.wiring-panel .wp-main-head {
+  display: none;
+}
+
+.wiring-panel .wp-key-col {
+  width: 220px;
+}
+
+.wiring-panel .wp-cell input {
+  border-color: #eef2f7;
+  background: #fbfcfe;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wiring-panel .wp-cell input:focus {
+  border-color: #0f172a;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+.wiring-panel .wp-table .ghost-button {
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.wiring-panel .wp-table tr:hover .ghost-button,
+.wiring-panel .wp-table tr:focus-within .ghost-button {
+  opacity: 1;
+}
+
+/* ---------- sidebar con alto fijo ---------- */
+.wiring-panel .wp-side {
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.wiring-panel .wp-group button {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.wiring-panel .wp-group-search {
+  margin: 2px 4px 6px;
+  padding: 6px 9px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  outline: none;
+  font-size: 13px;
+}
+
+.wiring-panel .wp-group-search:focus {
+  border-color: #94a3b8;
+}
+
+/* ---------- cards a todo el alto ---------- */
+.wiring-panel .wp-shell {
+  align-items: stretch;
+}
+
+.wiring-panel .wp-side {
+  height: calc(100vh - 150px);
+  max-height: calc(100vh - 150px);
+}
+
+.wiring-panel .wp-main {
+  min-height: calc(100vh - 150px);
+}
+
+.wiring-panel .wp-table-wrap {
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+}
+
+.wiring-panel .wp-rows {
+  flex: 1;
+  align-content: start;
+}
+
+/* ---------- alto calibrado + móvil ---------- */
+.wiring-panel .wp-side {
+  height: calc(100vh - 110px);
+  max-height: calc(100vh - 110px);
+}
+
+.wiring-panel .wp-main {
+  min-height: calc(100vh - 110px);
+}
+
+@media (max-width: 760px) {
+  .wiring-panel .wp-side {
+    height: auto;
+    max-height: none;
+  }
+
+  .wiring-panel .wp-main {
+    min-height: 0;
+  }
+
+  .wiring-panel .wp-table-wrap {
+    max-height: 60vh;
+  }
+}
+
+/* ---------- picker de grupos ---------- */
+.wiring-panel .wp-picker {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.wiring-panel .wp-picker-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  color: #0f172a;
+  cursor: pointer;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.wiring-panel .wp-picker-btn:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.wiring-panel .wp-picker-btn span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.wiring-panel .wp-picker-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+.wiring-panel .wp-picker-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 11;
+  width: 240px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+  animation: wp-rise 0.15s ease;
+}
+
+.wiring-panel .wp-picker-menu input {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 8px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  outline: none;
+}
+
+.wiring-panel .wp-picker-menu input:focus {
+  border-color: #94a3b8;
+}
+
+.wiring-panel .wp-picker-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #334155;
+  cursor: pointer;
+  text-align: left;
+}
+
+.wiring-panel .wp-picker-menu button:hover {
+  background: #f1f5f9;
+}
+
+.wiring-panel .wp-picker-menu button.active {
+  background: #0f172a;
+  color: #fff;
+  font-weight: 600;
+}
+
+.wiring-panel .wp-picker-menu button span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* ---------- savebar flotante ---------- */
+.wiring-panel .wp-savebar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  z-index: 40;
+  margin: 0 auto;
+}
+
+/* ---------- savebar flotante ---------- */
+.wiring-panel .wp-savebar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  z-index: 40;
+  margin: 0 auto;
+}
+
+/* ---------- toolbar dos renglones ---------- */
+.wiring-panel .wp-toolbar {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.wiring-panel .wp-picker { order: 1; }
+.wiring-panel .wp-search { order: 2; flex: 1 1 180px; }
+.wiring-panel .wp-toolbar-actions { order: 3; margin-left: 0; }
+.wiring-panel .wp-toolbar-break { order: 4; flex-basis: 100%; height: 0; }
+.wiring-panel .wp-add-btn { order: 5; }
+.wiring-panel .wp-chips { order: 6; }
+
+.wiring-panel .primary-button:disabled {
+  border-color: #e2e8f0;
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.wiring-panel .wp-saved {
+  font-size: 13px;
+  font-weight: 600;
+  color: #16a34a;
+  white-space: nowrap;
+}
+
+/* ---------- Guardar en renglón de abajo ---------- */
+.wiring-panel .wp-toolbar-actions {
+  order: 7;
+  margin-left: auto;
+}
+
+/* ---------- aire entre acciones ---------- */
+.wiring-panel .wp-toolbar-actions {
+  gap: 14px;
+}
+
+.wiring-panel .wp-toolbar-actions .wp-pending {
+  margin-right: 4px;
 }
