@@ -6,11 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json"
-  },
-  "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
+    "prepublishOnly": "npm run build:lib"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
@@ -42,5 +39,10 @@
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EriickChavez/wiringpanel.git"
+  },
+  "homepage": "https://github.com/EriickChavez/wiringpanel#readme"
 }
