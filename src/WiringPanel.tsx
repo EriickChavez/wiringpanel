@@ -163,39 +163,15 @@ export function WiringPanel({ initialConfig, onChange, onSave }: WiringPanelProp
   }
 
   return (
-    <div className="layout">
-      <header className="topbar">
-        <div className="brand">
-          <span className="brand-mark">W</span>
-          <div>
-            <strong>WiringPanel</strong>
-            <span>Panel de cableado</span>
-          </div>
-        </div>
-        <span className="badge">Privado</span>
-      </header>
+    <div className="layout wiring-panel">
 
       <main className="content">
         <section className="hero">
-          <h1>Interruptores</h1>
-          <p>
-            Prende y apaga funciones de tu app sin publicar una version
-            nueva. Esto nunca llega al usuario final.
-          </p>
-          <div className="stats">
-            <div className="stat">
-              <strong>{flags.length}</strong>
-              <span>Total</span>
-            </div>
-            <div className="stat">
-              <strong>{enabledCount}</strong>
-              <span>Prendidos</span>
-            </div>
-            <div className="stat">
-              <strong>{flags.length - enabledCount}</strong>
-              <span>Apagados</span>
-            </div>
+          <div>
+            <h1>Configuración de la app</h1>
+            <p>Flags, textos y errores sin publicar versión nueva.</p>
           </div>
+          <span className="badge">{enabledCount}/{flags.length} prendidos</span>
         </section>
 
         <div className="grid">
