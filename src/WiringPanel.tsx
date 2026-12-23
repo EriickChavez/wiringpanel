@@ -42,6 +42,20 @@ function splitCopyKey(fullKey: string): { locale: string; key: string } | null {
   return { locale, key };
 }
 
+function legacyCopyTarget(fullKey: string): string | null {
+  const dot = fullKey.indexOf(".");
+  if (dot <= 0) return null;
+  const locale = fullKey.slice(0, dot);
+  if (!LOCALE_RE.test(locale)) return null;
+  const id = fullKey
+    .slice(dot + 1)
+    .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+    .replace(/[^A-Za-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .toUpperCase();
+  return COPY_ID_RE.test(id) ? `${locale}.${id}` : null;
+}
+
 function namespaceOf(key: string): string {
   const dot = key.indexOf(".");
   const slash = key.indexOf("/");
@@ -151,6 +165,14 @@ export function WiringPanel({ initialConfig, onChange, onSave }: WiringPanelProp
     return [...keys].sort();
   }, [config.copy, extraCopyKeys]);
 
+  const legacyCopyEntries = useMemo(
+    () =>
+      Object.entries(config.copy)
+        .filter(([fullKey]) => splitCopyKey(fullKey) === null)
+        .sort(([a], [b]) => a.localeCompare(b)),
+    [config.copy],
+  );
+
   const locales = useMemo(() => {
     const found = new Set<string>(["en", ...extraLocales]);
     for (const fullKey of Object.keys(config.copy)) {
@@ -252,6 +274,32 @@ export function WiringPanel({ initialConfig, onChange, onSave }: WiringPanelProp
     setAddingKey(false);
     setNamespace(namespaceOf(key));
     setSearch("");
+  };
+
+  const convertLegacyCopyKey = (fullKey: string) => {
+    const target = legacyCopyTarget(fullKey);
+    if (target === null || config.copy[target] !== undefined) return;
+    const next = { ...config.copy };
+    next[target] = next[fullKey] ?? "";
+    delete next[fullKey];
+    setConfig({ ...config, copy: next });
+  };
+
+  const convertAllLegacyCopyKeys = () => {
+    const next = { ...config.copy };
+    for (const [fullKey] of legacyCopyEntries) {
+      const target = legacyCopyTarget(fullKey);
+      if (target === null || next[target] !== undefined) continue;
+      next[target] = next[fullKey] ?? "";
+      delete next[fullKey];
+    }
+    setConfig({ ...config, copy: next });
+  };
+
+  const deleteLegacyCopyKey = (fullKey: string) => {
+    const next = { ...config.copy };
+    delete next[fullKey];
+    setConfig({ ...config, copy: next });
   };
 
   const addLocale = () => {
@@ -571,6 +619,57 @@ export function WiringPanel({ initialConfig, onChange, onSave }: WiringPanelProp
 
           {section === "copy" && (
             <>
+              {legacyCopyEntries.length > 0 && (
+                <div className="wp-legacy">
+                  <div className="wp-legacy-head">
+                    <strong>Claves en formato viejo</strong>
+                    <span>
+                      Ya no se usan en la app. Conviértelas al ID nuevo o
+                      bórralas.
+                    </span>
+                    <button
+                      type="button"
+                      className="ghost-button"
+                      onClick={convertAllLegacyCopyKeys}
+                    >
+                      Convertir todas
+                    </button>
+                  </div>
+                  {legacyCopyEntries.map(([fullKey, value]) => {
+                    const target = legacyCopyTarget(fullKey);
+                    const blocked =
+                      target === null || config.copy[target] !== undefined;
+                    return (
+                      <div className="wp-legacy-row" key={fullKey}>
+                        <code>{fullKey}</code>
+                        <span className="wp-legacy-value">{value}</span>
+                        <span>
+                          {target === null
+                            ? "sin conversión"
+                            : blocked
+                              ? `${target} ya existe`
+                              : `→ ${target}`}
+                        </span>
+                        <button
+                          type="button"
+                          className="ghost-button"
+                          disabled={blocked}
+                          onClick={() => convertLegacyCopyKey(fullKey)}
+                        >
+                          Convertir
+                        </button>
+                        <button
+                          type="button"
+                          className="ghost-button"
+                          onClick={() => deleteLegacyCopyKey(fullKey)}
+                        >
+                          Borrar
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
               {addingKey && (
                 <form className="wp-inline-form" onSubmit={(e) => { e.preventDefault(); addCopyKey(); }}>
                   <input autoFocus value={newKey} onChange={(e) => setNewKey(e.target.value)} placeholder="HOME_GREETING" />
