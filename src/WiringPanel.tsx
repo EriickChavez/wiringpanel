@@ -93,6 +93,7 @@ export function WiringPanel({ initialConfig, onChange, onSave }: WiringPanelProp
   const [copied, setCopied] = useState(false);
   const [importError, setImportError] = useState("");
   const [extraLocales, setExtraLocales] = useState<readonly string[]>([]);
+  const [extraCopyKeys, setExtraCopyKeys] = useState<readonly string[]>([]);
   const [newLocale, setNewLocale] = useState("");
   const [addingKey, setAddingKey] = useState(false);
   const [newKey, setNewKey] = useState("");
@@ -142,13 +143,13 @@ export function WiringPanel({ initialConfig, onChange, onSave }: WiringPanelProp
 
   // ---- copy derivado ----
   const copyKeys = useMemo(() => {
-    const keys = new Set<string>();
+    const keys = new Set<string>(extraCopyKeys);
     for (const fullKey of Object.keys(config.copy)) {
       const split = splitCopyKey(fullKey);
       if (split) keys.add(split.key);
     }
     return [...keys].sort();
-  }, [config.copy]);
+  }, [config.copy, extraCopyKeys]);
 
   const locales = useMemo(() => {
     const found = new Set<string>(["en", ...extraLocales]);
@@ -224,8 +225,12 @@ export function WiringPanel({ initialConfig, onChange, onSave }: WiringPanelProp
   // ---- mutaciones ----
   const setCopyCell = (locale: string, key: string, text: string) => {
     const next = { ...config.copy };
-    if (text === "" && baseline.copy[`${locale}.${key}`] === undefined) {
+    if (text === "") {
       delete next[`${locale}.${key}`];
+      // Keep the row alive: only the delete button removes it.
+      setExtraCopyKeys((keys) =>
+        keys.includes(key) ? keys : [...keys, key],
+      );
     } else {
       next[`${locale}.${key}`] = text;
     }
@@ -235,13 +240,14 @@ export function WiringPanel({ initialConfig, onChange, onSave }: WiringPanelProp
   const deleteCopyKey = (key: string) => {
     const next = { ...config.copy };
     for (const locale of locales) delete next[`${locale}.${key}`];
+    setExtraCopyKeys((keys) => keys.filter((k) => k !== key));
     setConfig({ ...config, copy: next });
   };
 
   const addCopyKey = () => {
     const key = newKey.trim();
     if (!COPY_ID_RE.test(key) || copyKeys.includes(key)) return;
-    setConfig({ ...config, copy: { ...config.copy, [`en.${key}`]: "" } });
+    setExtraCopyKeys((keys) => [...keys, key]);
     setNewKey("");
     setAddingKey(false);
     setNamespace(namespaceOf(key));
