@@ -87,8 +87,8 @@ may be incomplete:
   "version": 1,
   "flags": { "showChecklist": true },
   "copy": {
-    "en.home.greeting": "Hello, {name}",
-    "es.home.greeting": "Hola, {name}"
+    "en.HOME_GREETING": "Hello, {name}",
+    "es.HOME_GREETING": "Hola, {name}"
   },
   "errors": {
     "network/timeout": "La conexión tardó demasiado"

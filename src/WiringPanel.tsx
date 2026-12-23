@@ -19,10 +19,10 @@ const DEFAULT_CONFIG: WiringConfig = {
   version: 1,
   flags: { newCheckout: false, betaTournaments: true },
   copy: {
-    "en.home.title": "Welcome",
-    "es.home.title": "Bienvenido",
-    "en.home.subtitle": "Edited from WiringPanel",
-    "es.home.subtitle": "Esto se edita desde WiringPanel",
+    "en.HOME_TITLE": "Welcome",
+    "es.HOME_TITLE": "Bienvenido",
+    "en.HOME_SUBTITLE": "Edited from WiringPanel",
+    "es.HOME_SUBTITLE": "Esto se edita desde WiringPanel",
   },
   errors: {
     "auth/invalid-credentials": "Correo o contraseña incorrectos",
@@ -31,19 +31,24 @@ const DEFAULT_CONFIG: WiringConfig = {
 };
 
 const LOCALE_RE = /^[a-z]{2}(-[A-Za-z]{2})?$/;
+const COPY_ID_RE = /^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$/;
 
 function splitCopyKey(fullKey: string): { locale: string; key: string } | null {
   const dot = fullKey.indexOf(".");
   if (dot <= 0) return null;
   const locale = fullKey.slice(0, dot);
-  if (!LOCALE_RE.test(locale)) return null;
-  return { locale, key: fullKey.slice(dot + 1) };
+  const key = fullKey.slice(dot + 1);
+  if (!LOCALE_RE.test(locale) || !COPY_ID_RE.test(key)) return null;
+  return { locale, key };
 }
 
 function namespaceOf(key: string): string {
   const dot = key.indexOf(".");
   const slash = key.indexOf("/");
-  const cut = [dot, slash].filter((i) => i > 0).sort((a, b) => a - b)[0];
+  const underscore = key.indexOf("_");
+  const cut = [dot, slash, underscore]
+    .filter((i) => i > 0)
+    .sort((a, b) => a - b)[0];
   return cut === undefined ? "general" : key.slice(0, cut);
 }
 
@@ -235,7 +240,7 @@ export function WiringPanel({ initialConfig, onChange, onSave }: WiringPanelProp
 
   const addCopyKey = () => {
     const key = newKey.trim();
-    if (key === "" || /\s/.test(key) || copyKeys.includes(key)) return;
+    if (!COPY_ID_RE.test(key) || copyKeys.includes(key)) return;
     setConfig({ ...config, copy: { ...config.copy, [`en.${key}`]: "" } });
     setNewKey("");
     setAddingKey(false);
@@ -562,9 +567,9 @@ export function WiringPanel({ initialConfig, onChange, onSave }: WiringPanelProp
             <>
               {addingKey && (
                 <form className="wp-inline-form" onSubmit={(e) => { e.preventDefault(); addCopyKey(); }}>
-                  <input autoFocus value={newKey} onChange={(e) => setNewKey(e.target.value)} placeholder="home.title" />
+                  <input autoFocus value={newKey} onChange={(e) => setNewKey(e.target.value)} placeholder="HOME_GREETING" />
                   <button type="submit" className="primary-button">Agregar</button>
-                  <span>Se crea en en, los demás idiomas quedan pendientes.</span>
+                  <span>Usa el ID exacto de la app, en mayúsculas. Se crea en en, los demás idiomas quedan pendientes.</span>
                 </form>
               )}
               <div className="wp-table-wrap">
